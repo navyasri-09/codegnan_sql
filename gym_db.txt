@@ -1,0 +1,2 @@
+mysql> ^C
+mysql> Terminal close -- exit!

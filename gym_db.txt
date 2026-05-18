@@ -1,2 +1,382 @@
-mysql> ^C
-mysql> Terminal close -- exit!
+mysql> CREATE DATABASE IF NOT EXISTS Gym_DB;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> USE Gym_DB;
+Database changed
+mysql> 
+mysql> -- Members
+mysql> CREATE TABLE Members (
+    ->     member_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     member_name VARCHAR(100),
+    ->     age INT
+    -> );
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> 
+mysql> -- Trainers
+mysql> CREATE TABLE Trainers (
+    ->     trainer_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     trainer_name VARCHAR(100),
+    ->     specialization VARCHAR(100)
+    -> );
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> 
+mysql> -- Equipment
+mysql> CREATE TABLE Equipment (
+    ->     equipment_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     equipment_name VARCHAR(100),
+    ->     quantity INT
+    -> );
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> 
+mysql> -- Memberships
+mysql> CREATE TABLE Memberships (
+    ->     membership_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     member_id INT,
+    ->     trainer_id INT,
+    ->     equipment_id INT,
+    ->     joining_date DATE,
+    -> 
+    ->     FOREIGN KEY (member_id) REFERENCES Members(member_id),
+    ->     FOREIGN KEY (trainer_id) REFERENCES Trainers(trainer_id),
+    ->     FOREIGN KEY (equipment_id) REFERENCES Equipment(equipment_id)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> 
+mysql> -- Insert into Members
+mysql> INSERT INTO Members (member_name, age) VALUES
+    -> ('Rahul', 22),
+    -> ('Sneha', 21),
+    -> ('Arjun', 24),
+    -> ('Priya', 23),
+    -> ('Kiran', 25),
+    -> ('Divya', 20),
+    -> ('Vamsi', 26),
+    -> ('Anjali', 22),
+    -> ('Rohit', 27),
+    -> ('Meghana', 24);
+Query OK, 10 rows affected (0.00 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> 
+mysql> -- Insert into Trainers
+mysql> INSERT INTO Trainers (trainer_name, specialization) VALUES
+    -> ('Ravi Kumar', 'Weight Training'),
+    -> ('Meena', 'Yoga'),
+    -> ('Vikram', 'Cardio Fitness'),
+    -> ('Deepika', 'Zumba'),
+    -> ('Arvind', 'CrossFit'),
+    -> ('Suresh', 'Bodybuilding'),
+    -> ('Kavya', 'Aerobics'),
+    -> ('Rajesh', 'Strength Training'),
+    -> ('Anil', 'HIIT'),
+    -> ('Pooja', 'Pilates');
+Query OK, 10 rows affected (0.00 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> 
+mysql> -- Insert into Equipment
+mysql> INSERT INTO Equipment (equipment_name, quantity) VALUES
+    -> ('Treadmill', 5),
+    -> ('Dumbbells', 20),
+    -> ('Exercise Bike', 6),
+    -> ('Bench Press', 4),
+    -> ('Kettlebell', 15),
+    -> ('Rowing Machine', 3),
+    -> ('Pull-up Bar', 8),
+    -> ('Leg Press Machine', 2),
+    -> ('Stepper', 4),
+    -> ('Battle Rope', 10);
+Query OK, 10 rows affected (0.00 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> 
+mysql> -- Insert into Memberships
+mysql> INSERT INTO Memberships (member_id, trainer_id, equipment_id, joining_date) VALUES
+    -> (1, 1, 8, '2026-06-11'),
+    -> (2, 2, 7, '2025-05-01'),
+    -> (3, 1, 2, '2022-03-23'),
+    -> (4, 4, 8, '2018-11-17'),
+    -> (5, 2, 5, '2026-09-07'),
+    -> (6, 5, 10, '2021-10-16'),
+    -> (7, 7, 8, '2025-05-17'),
+    -> (8, 8, 2, '2023-08-28'),
+    -> (9, 2, 9, '2024-02-09'),
+    -> (10, 9, 5, '2026-01-24');
+Query OK, 10 rows affected (0.00 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> 
+mysql> -- Verifying tables
+mysql> select * from members;
++-----------+-------------+------+
+| member_id | member_name | age  |
++-----------+-------------+------+
+|         1 | Rahul       |   22 |
+|         2 | Sneha       |   21 |
+|         3 | Arjun       |   24 |
+|         4 | Priya       |   23 |
+|         5 | Kiran       |   25 |
+|         6 | Divya       |   20 |
+|         7 | Vamsi       |   26 |
+|         8 | Anjali      |   22 |
+|         9 | Rohit       |   27 |
+|        10 | Meghana     |   24 |
++-----------+-------------+------+
+10 rows in set (0.00 sec)
+
+mysql> select  * from trainers;
++------------+--------------+-------------------+
+| trainer_id | trainer_name | specialization    |
++------------+--------------+-------------------+
+|          1 | Ravi Kumar   | Weight Training   |
+|          2 | Meena        | Yoga              |
+|          3 | Vikram       | Cardio Fitness    |
+|          4 | Deepika      | Zumba             |
+|          5 | Arvind       | CrossFit          |
+|          6 | Suresh       | Bodybuilding      |
+|          7 | Kavya        | Aerobics          |
+|          8 | Rajesh       | Strength Training |
+|          9 | Anil         | HIIT              |
+|         10 | Pooja        | Pilates           |
++------------+--------------+-------------------+
+10 rows in set (0.00 sec)
+
+mysql> select * from equipment;
++--------------+-------------------+----------+
+| equipment_id | equipment_name    | quantity |
++--------------+-------------------+----------+
+|            1 | Treadmill         |        5 |
+|            2 | Dumbbells         |       20 |
+|            3 | Exercise Bike     |        6 |
+|            4 | Bench Press       |        4 |
+|            5 | Kettlebell        |       15 |
+|            6 | Rowing Machine    |        3 |
+|            7 | Pull-up Bar       |        8 |
+|            8 | Leg Press Machine |        2 |
+|            9 | Stepper           |        4 |
+|           10 | Battle Rope       |       10 |
++--------------+-------------------+----------+
+10 rows in set (0.00 sec)
+
+mysql> select * from memberships;
++---------------+-----------+------------+--------------+--------------+
+| membership_id | member_id | trainer_id | equipment_id | joining_date |
++---------------+-----------+------------+--------------+--------------+
+|             1 |         1 |          1 |            8 | 2026-06-11   |
+|             2 |         2 |          2 |            7 | 2025-05-01   |
+|             3 |         3 |          1 |            2 | 2022-03-23   |
+|             4 |         4 |          4 |            8 | 2018-11-17   |
+|             5 |         5 |          2 |            5 | 2026-09-07   |
+|             6 |         6 |          5 |           10 | 2021-10-16   |
+|             7 |         7 |          7 |            8 | 2025-05-17   |
+|             8 |         8 |          8 |            2 | 2023-08-28   |
+|             9 |         9 |          2 |            9 | 2024-02-09   |
+|            10 |        10 |          9 |            5 | 2026-01-24   |
++---------------+-----------+------------+--------------+--------------+
+10 rows in set (0.00 sec)
+
+mysql> 
+mysql> -- 1.Memberships where joining year is after 2023
+mysql> select membership_id,joining_date,year(joining_date) as joining_year
+    -> from Memberships
+    -> where year(joining_date) > 2023;
++---------------+--------------+--------------+
+| membership_id | joining_date | joining_year |
++---------------+--------------+--------------+
+|             1 | 2026-06-11   |         2026 |
+|             2 | 2025-05-01   |         2025 |
+|             5 | 2026-09-07   |         2026 |
+|             7 | 2025-05-17   |         2025 |
+|             9 | 2024-02-09   |         2024 |
+|            10 | 2026-01-24   |         2026 |
++---------------+--------------+--------------+
+6 rows in set (0.00 sec)
+
+mysql> 
+mysql> -- 2.eqip quantity to half whose quantitiy is 5 or more
+mysql> select equipment_name,quantity,quantity / 2 as half_quantity
+    -> from Equipment
+    -> where quantity >= 5;
++----------------+----------+---------------+
+| equipment_name | quantity | half_quantity |
++----------------+----------+---------------+
+| Treadmill      |        5 |        2.5000 |
+| Dumbbells      |       20 |       10.0000 |
+| Exercise Bike  |        6 |        3.0000 |
+| Kettlebell     |       15 |        7.5000 |
+| Pull-up Bar    |        8 |        4.0000 |
+| Battle Rope    |       10 |        5.0000 |
++----------------+----------+---------------+
+6 rows in set (0.00 sec)
+
+mysql> 
+mysql> -- 3.Members aged 21 or 22
+mysql> select *
+    -> from Members
+    -> where age in (21, 22);
++-----------+-------------+------+
+| member_id | member_name | age  |
++-----------+-------------+------+
+|         1 | Rahul       |   22 |
+|         2 | Sneha       |   21 |
+|         8 | Anjali      |   22 |
++-----------+-------------+------+
+3 rows in set (0.00 sec)
+
+mysql> 
+mysql> -- 4.retrieve trainers whose specialization is yogaor zumba
+mysql> select * from trainers where trainer_id=9 or specialization ='zumba';
++------------+--------------+----------------+
+| trainer_id | trainer_name | specialization |
++------------+--------------+----------------+
+|          4 | Deepika      | Zumba          |
+|          9 | Anil         | HIIT           |
++------------+--------------+----------------+
+2 rows in set (0.00 sec)
+
+mysql> 
+mysql> -- 5.Total quantity of gym equipment
+mysql> select sum(quantity) as total_equipment
+    -> from Equipment;
++-----------------+
+| total_equipment |
++-----------------+
+|              77 |
++-----------------+
+1 row in set (0.00 sec)
+
+mysql> 
+mysql> -- 6.Count trainers in each specialization
+mysql> select specialization, count(*) as total_trainers
+    -> from Trainers
+    -> group by specialization;
++-------------------+----------------+
+| specialization    | total_trainers |
++-------------------+----------------+
+| Weight Training   |              1 |
+| Yoga              |              1 |
+| Cardio Fitness    |              1 |
+| Zumba             |              1 |
+| CrossFit          |              1 |
+| Bodybuilding      |              1 |
+| Aerobics          |              1 |
+| Strength Training |              1 |
+| HIIT              |              1 |
+| Pilates           |              1 |
++-------------------+----------------+
+10 rows in set (0.00 sec)
+
+mysql> 
+mysql> -- 7.Show trainers having more than 1 membership
+mysql> select trainer_id, count(*) as total_memberships
+    -> from Memberships
+    -> group by trainer_id
+    -> having count(*) > 1;
++------------+-------------------+
+| trainer_id | total_memberships |
++------------+-------------------+
+|          1 |                 2 |
+|          2 |                 3 |
++------------+-------------------+
+2 rows in set (0.00 sec)
+
+mysql> 
+mysql> -- 8.Count members by age
+mysql> select age, count(*) as total_members
+    -> from Members 
+    -> group by age;
++------+---------------+
+| age  | total_members |
++------+---------------+
+|   22 |             2 |
+|   21 |             1 |
+|   24 |             2 |
+|   23 |             1 |
+|   25 |             1 |
+|   20 |             1 |
+|   26 |             1 |
+|   27 |             1 |
++------+---------------+
+8 rows in set (0.00 sec)
+
+mysql> 
+mysql> -- 9.Average age of members under each trainer
+mysql> select Trainers.trainer_name,avg(Members.age) as average_member_age
+    -> from Memberships
+    -> join Members on Memberships.member_id = Members.member_id
+    -> join Trainers on Memberships.trainer_id = Trainers.trainer_id
+    -> group by Trainers.trainer_name;
++--------------+--------------------+
+| trainer_name | average_member_age |
++--------------+--------------------+
+| Ravi Kumar   |            23.0000 |
+| Meena        |            24.3333 |
+| Deepika      |            23.0000 |
+| Arvind       |            20.0000 |
+| Kavya        |            26.0000 |
+| Rajesh       |            22.0000 |
+| Anil         |            24.0000 |
++--------------+--------------------+
+7 rows in set (0.00 sec)
+
+mysql> 
+mysql> -- 10.Find equipment having quantitymaximum quantity
+mysql> select equipment_name, quantity
+    -> from Equipment where quantity <= (select max(quantity) from Equipment);
++-------------------+----------+
+| equipment_name    | quantity |
++-------------------+----------+
+| Treadmill         |        5 |
+| Dumbbells         |       20 |
+| Exercise Bike     |        6 |
+| Bench Press       |        4 |
+| Kettlebell        |       15 |
+| Rowing Machine    |        3 |
+| Pull-up Bar       |        8 |
+| Leg Press Machine |        2 |
+| Stepper           |        4 |
+| Battle Rope       |       10 |
++-------------------+----------+
+10 rows in set (0.00 sec)
+
+mysql> 
+mysql> -- 11.Display member with trainer details
+mysql> select m.member_name,m.age,t.trainer_name,t.specialization
+    -> from Members m join Trainers t on m.member_id = t.trainer_id;
++-------------+------+--------------+-------------------+
+| member_name | age  | trainer_name | specialization    |
++-------------+------+--------------+-------------------+
+| Rahul       |   22 | Ravi Kumar   | Weight Training   |
+| Sneha       |   21 | Meena        | Yoga              |
+| Arjun       |   24 | Vikram       | Cardio Fitness    |
+| Priya       |   23 | Deepika      | Zumba             |
+| Kiran       |   25 | Arvind       | CrossFit          |
+| Divya       |   20 | Suresh       | Bodybuilding      |
+| Vamsi       |   26 | Kavya        | Aerobics          |
+| Anjali      |   22 | Rajesh       | Strength Training |
+| Rohit       |   27 | Anil         | HIIT              |
+| Meghana     |   24 | Pooja        | Pilates           |
++-------------+------+--------------+-------------------+
+10 rows in set (0.00 sec)
+
+mysql> 
+mysql> -- 12.Display members who joined after average joining date year
+mysql> select m.member_name,ms.joining_date
+    -> from Members m join Memberships ms on m.member_id = ms.member_id
+    -> where year(ms.joining_date) > (select avg(year(joining_date))
+    -> from Memberships);
++-------------+--------------+
+| member_name | joining_date |
++-------------+--------------+
+| Rahul       | 2026-06-11   |
+| Sneha       | 2025-05-01   |
+| Kiran       | 2026-09-07   |
+| Vamsi       | 2025-05-17   |
+| Rohit       | 2024-02-09   |
+| Meghana     | 2026-01-24   |
++-------------+--------------+
+6 rows in set (0.00 sec)
